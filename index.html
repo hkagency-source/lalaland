@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lalaland — Bangkok</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-emblem">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+      <path d="M14 2 L16 9 L23 9 L17.5 13.5 L19.5 20.5 L14 16 L8.5 20.5 L10.5 13.5 L5 9 L12 9 Z" stroke="#c9922a" stroke-width=".8" fill="none"/>
+    </svg>
+  </div>
+  <p class="loader-title">LALALAND</p>
+  <div class="loader-rule"></div>
+  <div class="loader-bar-track"><div class="loader-bar-fill"></div></div>
+  <p class="loader-pct">0%</p>
+</div>
+
+<!-- CINEMATIC SCROLL -->
+<div id="scroll-driver">
+  <div id="sticky-stage">
+    <canvas id="film" aria-label="Cinematic entrance to Lalaland"></canvas>
+    <div id="vignette"></div>
+    <div id="grain"></div>
+    <div id="brand">
+      <h1>LALALAND</h1>
+      <p class="tagline">Silom, Bangkok</p>
+    </div>
+    <div id="hud">
+      <div class="scroll-cue" id="scroll-cue">
+        <span>Enter</span>
+        <div class="scroll-arrow"></div>
+      </div>
+    </div>
+    <div id="progress-bar"></div>
+    <div id="frame-counter"></div>
+  </div>
+</div>
+
+<!-- BRIDGE -->
+<div class="film-to-site"></div>
+
+<!-- SITE -->
+<div id="site">
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <button class="nav-logo" onclick="sTo('#hero')">LALALAND</button>
+      <div class="nav-links">
+        <button class="nav-link" onclick="sTo('#events')">Events</button>
+        <button class="nav-link" onclick="sTo('#menu')">Menu</button>
+        <button class="nav-link" onclick="sTo('#gallery')">Gallery</button>
+        <button class="nav-link" onclick="sTo('#about')">The Bar</button>
+        <button class="nav-link" onclick="sTo('#contact')">Find Us</button>
+        <button class="nav-reserve" onclick="sTo('#reservations')">Reserve</button>
+      </div>
+      <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <button class="mobile-link" onclick="sTo('#events');closeMob()">Events</button>
+      <button class="mobile-link" onclick="sTo('#menu');closeMob()">Menu</button>
+      <button class="mobile-link" onclick="sTo('#gallery');closeMob()">Gallery</button>
+      <button class="mobile-link" onclick="sTo('#about');closeMob()">The Bar</button>
+      <button class="mobile-link" onclick="sTo('#contact');closeMob()">Find Us</button>
+      <button class="mobile-reserve" onclick="sTo('#reservations');closeMob()">Reserve a Table</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg">
+      <img src="https://images.unsplash.com/photo-1566417713940-fe7c737a9ef2?w=1800&q=85" alt="Lalaland Bar" loading="eager"/>
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-pre">Established 2019 · Silom, Bangkok</p>
+      <h1 class="hero-title">
+        LALALAND
+        <span>Bar & Lounge</span>
+      </h1>
+      <p class="hero-tagline">Where old world craft meets Bangkok nights.<br/>A private door. An intimate world.</p>
+      <div class="hero-actions">
+        <button class="btn-gold" onclick="sTo('#reservations')">Reserve a Table</button>
+        <button class="btn-ghost" onclick="sTo('#menu')">View Tonight's Menu</button>
+      </div>
+    </div>
+    <button class="hero-scroll" onclick="sTo('#signature')" aria-label="Scroll">
+      <span>Discover</span>
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </button>
+  </section>
+
+  <!-- SIGNATURE PILLARS -->
+  <section id="signature">
+    <div class="container">
+      <div class="signature-grid">
+        <div class="signature-block reveal">
+          <div class="signature-icon">
+            <svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path d="M8 22h8M12 11v11M6.7 3.7A2.5 2.5 0 0 1 9 3h6a2.5 2.5 0 0 1 2.3 1.7l1.5 4.3H5.2z"/><path d="M5.2 9C4 9 3 10 3 11.2c0 .8.4 1.5 1 2L6.5 15h11l2.5-1.8c.6-.5 1-1.2 1-2C21 10 20 9 18.8 9"/></svg>
+          </div>
+          <p class="signature-label">The Craft</p>
+          <p class="signature-text">Every pour is considered. Our bartenders are trained in the classical tradition — slow, deliberate, and without compromise.</p>
+        </div>
+        <div class="signature-divider"></div>
+        <div class="signature-block reveal" style="transition-delay:.15s">
+          <div class="signature-icon">
+            <svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <p class="signature-label">The Hour</p>
+          <p class="signature-text">We open when Bangkok slows down. Thursday through Saturday, 8 PM until the last guest has settled their glass.</p>
+        </div>
+        <div class="signature-divider"></div>
+        <div class="signature-block reveal" style="transition-delay:.3s">
+          <div class="signature-icon">
+            <svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <p class="signature-label">The Circle</p>
+          <p class="signature-text">Not a nightclub. A lounge for those who know what they want. Forty seats. No queue. Reservations honoured.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENTS -->
+  <section id="events" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-numeral">I — Programme</span>
+        <h2 class="section-title-luxury">Upcoming <em>Evenings</em></h2>
+        <div class="gold-rule" style="margin-top:1.8rem;max-width:440px;margin-left:auto;margin-right:auto;">
+          <div class="gold-rule-diamond"></div>
+        </div>
+      </div>
+      <div class="events-list" id="events-list"></div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-numeral">II — The List</span>
+        <h2 class="section-title-luxury">Tonight's <em>Selection</em></h2>
+        <div class="gold-rule" style="margin-top:1.8rem;max-width:440px;margin-left:auto;margin-right:auto;">
+          <div class="gold-rule-diamond"></div>
+        </div>
+      </div>
+      <div class="menu-category-nav" id="menu-tabs"></div>
+      <div id="menu-panels"></div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-numeral">III — The Space</span>
+        <h2 class="section-title-luxury">Inside <em>Lalaland</em></h2>
+        <div class="gold-rule" style="margin-top:1.8rem;max-width:440px;margin-left:auto;margin-right:auto;">
+          <div class="gold-rule-diamond"></div>
+        </div>
+      </div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </div>
+  </section>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close">✕</button>
+    <img id="lightbox-img" src="" alt=""/>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-img-frame reveal">
+          <div class="about-img-main">
+            <img src="https://images.unsplash.com/photo-1572116469696-31de0f17cc34?w=800&q=80" alt="Bar interior"/>
+          </div>
+          <div class="about-img-accent">
+            <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=600&q=80" alt="Whiskey detail"/>
+          </div>
+        </div>
+        <div class="about-text-block reveal" style="transition-delay:.2s">
+          <span class="section-numeral">IV — Our Story</span>
+          <h2 class="section-title-luxury" style="margin-bottom:1.5rem;">The Bar <em>Behind the Door</em></h2>
+          <p class="about-lead">"We wanted a place that felt like it had always been there."</p>
+          <p class="about-body">Lalaland began as a conversation between two friends about the kind of bar Bangkok was missing — not louder, not bigger, but deeper. A room that rewarded the curious. A menu built on restraint and knowledge. A staff who preferred listening to performing.</p>
+          <p class="about-body">We occupy a converted shophouse on the quieter side of Silom. The door is unmarked. The forty seats fill slowly and stay full. We are proud of neither.</p>
+          <div class="about-stats">
+            <div class="stat">
+              <div class="stat-num">40</div>
+              <div class="stat-label">Seats Only</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num">5+</div>
+              <div class="stat-label">Years Open</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num">200+</div>
+              <div class="stat-label">Bottles Kept</div>
+            </div>
+          </div>
+          <div class="gold-rule" style="max-width:300px;">
+            <div class="gold-rule-diamond"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVATIONS -->
+  <section id="reservations" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-numeral">V — Your Evening</span>
+        <h2 class="section-title-luxury">Make a <em>Reservation</em></h2>
+        <p class="section-sub" style="margin:1.2rem auto 0;">We hold tables for confirmed guests only. Walk-ins are welcome when space allows, but we cannot promise availability on weekends.</p>
+        <div class="gold-rule" style="margin-top:2rem;max-width:440px;margin-left:auto;margin-right:auto;">
+          <div class="gold-rule-diamond"></div>
+        </div>
+      </div>
+
+      <div class="res-wrapper">
+        <div class="res-success" id="res-success">
+          <div class="res-success-icon">
+            <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+          </div>
+          <h3 class="res-success-title">Reservation Received</h3>
+          <p class="res-success-msg" id="res-success-msg">We'll be in touch to confirm your table.</p>
+          <button class="btn-gold" onclick="resetRes()" style="margin-top:1rem;">Make Another</button>
+        </div>
+
+        <div id="res-form-wrap">
+          <div class="table-cards" id="table-cards"></div>
+          <div class="res-form-paper">
+            <form id="res-form" onsubmit="submitRes(event)">
+              <div class="form-row">
+                <div class="form-group" style="margin-bottom:0">
+                  <label class="form-label">Full Name</label>
+                  <input type="text" class="form-input" id="f-name" placeholder="Your name" required/>
+                </div>
+                <div class="form-group" style="margin-bottom:0">
+                  <label class="form-label">Email</label>
+                  <input type="email" class="form-input" id="f-email" placeholder="your@email.com" required/>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group" style="margin-bottom:0">
+                  <label class="form-label">Phone</label>
+                  <input type="tel" class="form-input" id="f-phone" placeholder="+66 8X XXX XXXX" required/>
+                </div>
+                <div class="form-group" style="margin-bottom:0">
+                  <label class="form-label">Date</label>
+                  <input type="date" class="form-input" id="f-date" required/>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Number of Guests</label>
+                <div class="party-slider-wrap">
+                  <input type="range" min="1" max="12" value="2" id="f-party" oninput="document.getElementById('party-num').textContent=this.value"/>
+                  <span class="party-num" id="party-num">2</span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Occasion or Special Requests</label>
+                <textarea class="form-input" id="f-requests" rows="3" placeholder="Birthday, anniversary, specific whiskey requests…"></textarea>
+              </div>
+              <button type="submit" class="form-submit" id="submit-btn">Confirm Reservation</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-numeral">VI — The Address</span>
+        <h2 class="section-title-luxury">Find <em>the Door</em></h2>
+        <div class="gold-rule" style="margin-top:1.8rem;max-width:440px;margin-left:auto;margin-right:auto;">
+          <div class="gold-rule-diamond"></div>
+        </div>
+      </div>
+      <div class="contact-grid">
+        <div class="reveal">
+          <p class="contact-intro">"The door has no sign.<br/>Ask the tuk-tuk drivers on Silom Soi 4 — they know us."</p>
+          <div class="contact-item">
+            <div class="contact-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div>
+              <p class="contact-label">Address</p>
+              <p class="contact-value">Silom Soi 4, Bang Rak</p>
+              <p class="contact-detail">Bangkok 10500 · BTS Sala Daeng (Exit 2)</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.84 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.77 1.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+            <div>
+              <p class="contact-label">Reservations</p>
+              <p class="contact-value">+66 2 XXX XXXX</p>
+              <p class="contact-detail">Daily, 4 PM – 10 PM</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+            <div>
+              <p class="contact-label">Email</p>
+              <p class="contact-value">hello@lalaland.co.th</p>
+              <p class="contact-detail">We reply within 12 hours</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+            <div>
+              <p class="contact-label">Hours</p>
+              <p class="contact-value">Thursday – Saturday</p>
+              <p class="contact-detail">8 PM until last orders · Kitchen closes 1 AM</p>
+            </div>
+          </div>
+          <div class="socials-row">
+            <span class="socials-label">Follow</span>
+            <button class="social-btn" aria-label="Instagram"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg></button>
+            <button class="social-btn" aria-label="LINE"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 11.5C21 7.36 16.97 4 12 4S3 7.36 3 11.5c0 3.74 3.16 6.87 7.43 7.4.29.06.68.2.78.45.09.22.06.57.03.8l-.12.78c-.04.22-.17.88.76.48.93-.4 5.04-2.96 6.87-5.07C20.36 14.7 21 13.17 21 11.5z"/></svg></button>
+            <button class="social-btn" aria-label="Facebook"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></button>
+          </div>
+        </div>
+        <div class="reveal" style="transition-delay:.2s">
+          <div class="map-frame">
+            <div class="map-inner">
+              <div class="map-pin">
+                <svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div class="map-address">
+                <p class="map-name">LALALAND</p>
+                Silom Soi 4, Bang Rak<br/>
+                Bangkok 10500<br/>
+                <em>BTS Sala Daeng — 3 minutes on foot</em>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand-logo">LALALAND</div>
+          <p class="footer-brand-tagline">A bar without a sign, in a city that never stops. Silom Soi 4. The door with the brass handle.</p>
+          <div class="footer-socials">
+            <button class="footer-social" aria-label="Instagram"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg></button>
+            <button class="footer-social" aria-label="LINE"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 11.5C21 7.36 16.97 4 12 4S3 7.36 3 11.5c0 3.74 3.16 6.87 7.43 7.4.29.06.68.2.78.45.09.22.06.57.03.8l-.12.78c-.04.22-.17.88.76.48.93-.4 5.04-2.96 6.87-5.07C20.36 14.7 21 13.17 21 11.5z"/></svg></button>
+            <button class="footer-social" aria-label="Facebook"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></button>
+          </div>
+        </div>
+        <div>
+          <p class="footer-col-title">The Bar</p>
+          <div class="footer-links">
+            <button class="footer-link" onclick="sTo('#events')">Upcoming Evenings</button>
+            <button class="footer-link" onclick="sTo('#menu')">Tonight's Menu</button>
+            <button class="footer-link" onclick="sTo('#gallery')">The Space</button>
+            <button class="footer-link" onclick="sTo('#about')">Our Story</button>
+            <button class="footer-link" onclick="sTo('#reservations')">Reservations</button>
+          </div>
+        </div>
+        <div>
+          <p class="footer-col-title">Visit</p>
+          <div class="footer-info">
+            <p>Silom Soi 4, Bang Rak<br/>Bangkok 10500</p>
+            <p>Thu – Sat: 8 PM – Late</p>
+            <p>+66 2 XXX XXXX</p>
+            <p>hello@lalaland.co.th</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; <span id="yr"></span> Lalaland Bar & Lounge. All rights reserved.</p>
+        <p class="footer-legal">Must be 20 or older. Please enjoy responsibly.</p>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
